@@ -1,3 +1,22 @@
+@import url('https://fonts.googleapis.com/css2?family=Manrope:wght@200..800&display=swap');
 @import "tailwindcss";
-
-/* Visuelle designvalg tilføjes først efter godkendelse. */
+:root{--chalk:#F8F5EE;--sand:#E5D9C9;--clay:#CB9075;--sage:#858972;--olive:#3D402D;--serif:Georgia,'Times New Roman',serif;--sans:Manrope,system-ui,sans-serif}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--chalk);color:var(--olive);font-family:var(--sans);font-weight:300;letter-spacing:.045em}
+.site-header{display:flex;justify-content:space-between;align-items:center;padding:clamp(20px,4vw,48px) clamp(24px,6vw,88px)}
+.wordmark{font-family:var(--serif);font-size:20px;letter-spacing:.22em;text-decoration:none;color:inherit}
+.preview-label{font-size:11px;letter-spacing:.08em}
+.hero{min-height:calc(100svh - 110px);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:48px 24px 64px;gap:32px}
+.symbol{width:clamp(150px,23vw,300px);height:auto;object-fit:contain}
+h1{font-family:var(--serif);font-weight:400;font-style:italic;font-size:clamp(38px,6.6vw,100px);line-height:1.04;letter-spacing:-.035em;margin:0}
+.intro{max-width:510px;font-size:clamp(15px,1.5vw,19px);line-height:1.85;margin:0}
+.down{display:grid;place-items:center;width:44px;height:44px;border:1px solid var(--sage);border-radius:50%;text-decoration:none;color:inherit;font-size:22px;margin-top:12px}
+.reflection{background:var(--olive);color:var(--chalk);padding:clamp(64px,12vw,160px) max(24px,12vw)}
+.eyebrow{font-size:12px;text-transform:uppercase;letter-spacing:.13em}
+h2{font-family:var(--serif);font-size:clamp(36px,5.5vw,76px);font-weight:400;line-height:1.12;letter-spacing:-.025em;max-width:900px;margin:24px 0}
+h2 em{color:var(--clay)}
+.reflection p:last-child{max-width:560px;font-size:18px;line-height:1.9}
+a:focus-visible{outline:2px solid currentColor;outline-offset:5px}
+@media(max-width:600px){.hero{min-height:calc(100svh - 80px);gap:26px}.reflection p:last-child{font-size:16px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
