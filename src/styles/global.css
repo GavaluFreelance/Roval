@@ -1,4 +1,5 @@
 @import url('https://fonts.googleapis.com/css2?family=Manrope:wght@200..800&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400&display=swap');
 @import "tailwindcss";
 :root{--chalk:#F8F5EE;--sand:#E5D9C9;--clay:#CB9075;--sage:#858972;--olive:#3D402D;--serif:Georgia,'Times New Roman',serif;--sans:Manrope,system-ui,sans-serif}
 *{box-sizing:border-box}
@@ -20,3 +21,9 @@ h2 em{color:var(--clay)}
 a:focus-visible{outline:2px solid currentColor;outline-offset:5px}
 @media(max-width:600px){.hero{min-height:calc(100svh - 80px);gap:26px}.reflection p:last-child{font-size:16px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+.brand-lockup{display:flex;flex-direction:column;align-items:center;gap:clamp(18px,3vw,36px);width:100%}
+.brand-lockup .symbol{width:min(72vw,390px)}
+.brand-lockup h1{font-family:'Cormorant Garamond',Georgia,serif;font-weight:400;font-style:normal;font-size:clamp(52px,9vw,112px);letter-spacing:.16em;padding-left:.16em;line-height:1}
+.hero{gap:clamp(28px,4vw,48px);min-height:100svh;padding:64px 24px}
+.hero .intro{max-width:560px}
