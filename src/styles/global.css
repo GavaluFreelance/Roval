@@ -27,3 +27,12 @@ a:focus-visible{outline:2px solid currentColor;outline-offset:5px}
 .brand-lockup h1{font-family:'Cormorant Garamond',Georgia,serif;font-weight:400;font-style:normal;font-size:clamp(52px,9vw,112px);letter-spacing:.16em;padding-left:.16em;line-height:1}
 .hero{gap:clamp(28px,4vw,48px);min-height:100svh;padding:64px 24px}
 .hero .intro{max-width:560px}
+
+/* Larger hero identity, retaining mobile proportions. */
+@media(min-width:768px){
+  .brand-lockup .symbol{width:min(72vw,488px)}
+  .brand-lockup h1{font-size:clamp(72px,10.5vw,140px)}
+  .brand-lockup{gap:clamp(18px,2.5vw,32px)}
+  .hero .intro{max-width:680px;font-size:clamp(17px,1.6vw,21px)}
+  .hero{gap:clamp(24px,3vw,40px);padding-block:48px}
+}
