@@ -50,3 +50,8 @@ a:focus-visible{outline:2px solid currentColor;outline-offset:5px}
   .brand-lockup .symbol{width:min(100%,clamp(370px,53.2vw,655px))}
   .brand-lockup{gap:clamp(12px,1.67vw,21px)}
 }
+
+/* Optical alignment of the subtitle with the wordmark. */
+@media(min-width:768px){
+  .hero .intro{font-size:clamp(16.66px,1.568vw,20.58px)}
+}
