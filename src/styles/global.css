@@ -56,7 +56,7 @@ a:focus-visible{outline:2px solid currentColor;outline-offset:5px}
   .hero .intro{font-size:clamp(16.66px,1.568vw,20.58px)}
 }
 
-.site-header{position:fixed;inset:0 0 auto;z-index:20;padding:16px clamp(16px,5vw,80px);background:transparent;transition:background .3s ease}
+.site-header{position:fixed;inset:0 0 auto;z-index:20;padding:16px clamp(16px,2.5vw,40px);background:transparent;transition:background .3s ease}
 .site-header.is-scrolled{background:var(--chalk)}
 .site-header .wordmark{font-family:'Cormorant Garamond',Georgia,serif;font-weight:400;font-size:26px;letter-spacing:.16em}
 .site-nav{display:flex;align-items:center;gap:clamp(4px,1.4vw,24px)}
