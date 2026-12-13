@@ -42,3 +42,11 @@ a:focus-visible{outline:2px solid currentColor;outline-offset:5px}
 @media(min-width:768px){
   .brand-lockup .symbol{width:min(100%,clamp(390px,56vw,690px))}
 }
+
+/* Refined brand lockup proportions. */
+.brand-lockup{gap:clamp(12px,2vw,24px)}
+.brand-lockup .symbol{width:min(100%,74vw,clamp(266px,46.55vw,580px))}
+@media(min-width:768px){
+  .brand-lockup .symbol{width:min(100%,clamp(370px,53.2vw,655px))}
+  .brand-lockup{gap:clamp(12px,1.67vw,21px)}
+}
