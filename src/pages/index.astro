@@ -3,6 +3,14 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 const symbol = import.meta.env.BASE_URL.replace(/\/$/, '') + '/images/brand/Roval.png';
 ---
 <BaseLayout title="Roval — designprototype">
+  <header class="site-header">
+    <a class="wordmark" href="#top" aria-label="Roval – tilbage til toppen">ROVAL</a>
+    <nav class="site-nav" aria-label="Hovedmenu">
+      <a href="#ydelser">Ydelser</a>
+      <a href="#om-roval">Om Roval</a>
+      <a href="#kontakt">Kontakt</a>
+    </nav>
+  </header>
   <main id="top">
     <section class="hero" aria-labelledby="headline">
       <div class="brand-lockup">
@@ -17,5 +25,14 @@ const symbol = import.meta.env.BASE_URL.replace(/\/$/, '') + '/images/brand/Rova
       <h2>Hvornår har du sidst <em>mærket efter?</em></h2>
       <p>Vi bruger meget af vores liv på at være på vej. Men hvor ofte giver vi os selv tid til at mærke, hvor vi egentlig er?</p>
     </section>
+    <section id="ydelser" class="nav-placeholder"><h2>Ydelser</h2></section>
+    <section id="om-roval" class="nav-placeholder"><h2>Om Roval</h2></section>
+    <section id="kontakt" class="nav-placeholder"><h2>Kontakt</h2></section>
   </main>
+  <script>
+    const header = document.querySelector('.site-header');
+    const syncHeader = () => header?.classList.toggle('is-scrolled', window.scrollY > 24);
+    syncHeader();
+    window.addEventListener('scroll', syncHeader, { passive: true });
+  </script>
 </BaseLayout>
