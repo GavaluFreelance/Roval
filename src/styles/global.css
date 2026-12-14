@@ -86,7 +86,7 @@ main section[id]{scroll-margin-top:85px}
 .services{padding:clamp(64px,9vw,132px) max(24px,8vw)}
 .services h2{margin:0 0 16px}
 .services-intro{margin:0 0 clamp(28px,4vw,48px);font-size:clamp(16px,1.35vw,19px);line-height:1.7}
-.service-mosaic{display:grid;gap:8px;--motion:.65s cubic-bezier(.22,.8,.25,1)}
+.service-mosaic{display:grid;gap:8px;--motion:.45s cubic-bezier(.25,.46,.45,.94)}
 .service-row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px;transition:grid-template-columns var(--motion)}
 .service-tile{min-width:0;position:relative;display:flex;flex-direction:column;overflow:hidden;padding:clamp(20px,3vw,42px);min-height:clamp(170px,19vw,270px);transition:min-height var(--motion)}
 .service-0{background:var(--sand);color:var(--olive)}
@@ -205,3 +205,16 @@ main section[id]{scroll-margin-top:85px}
 .site-footer{background:var(--muted-olive);color:var(--olive);display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:8px 18px;padding:20px 24px;font-size:12px;line-height:1.5;text-align:center}
 .footer-dot{flex:none}
 @media(max-width:600px){.site-footer{gap:6px 10px;padding:16px 20px;font-size:11px}}
+
+/* Service refinements: restrained tags and stable text width during expansion. */
+.service-mosaic{container-type:inline-size}
+.service-detail,.service-tile.is-open .service-detail{display:grid;grid-template-columns:minmax(0,1fr);margin-top:0;row-gap:0;transition:grid-template-rows var(--motion),opacity .18s,visibility .45s}
+.service-detail{grid-template-rows:0fr}
+.service-tile.is-open .service-detail{grid-template-rows:1fr;transition:grid-template-rows var(--motion),opacity .2s .18s,visibility 0s}
+.service-inner{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);column-gap:clamp(18px,3vw,42px);row-gap:20px;align-content:start;min-height:0;overflow:hidden;padding-top:0}
+.service-format{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-weight:400;padding-top:16px}
+.service-format span{border:1px solid currentColor;border-radius:999px;padding:3px 12px;font-size:clamp(11px,.85vw,13px);line-height:1.5;white-space:nowrap}
+.service-topics h4{font-style:normal}
+@media(min-width:1000px){.service-inner{width:calc(66.6667cqw - 2 * clamp(24px,4vw,64px))}}
+@media(max-width:999px){.service-inner{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){.service-detail,.service-tile.is-open .service-detail{transition:none}}
