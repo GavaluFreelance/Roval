@@ -124,3 +124,13 @@ main section[id]{scroll-margin-top:85px}
 
 /* Approved audience heading typography. */
 .service-tile h3{font-style:italic}
+
+/* Combined services section: full-bleed mosaic, quiet section marker. */
+.services-combined{background:var(--olive)}
+.services-combined .reflection{padding-bottom:clamp(48px,6vw,88px)}
+.section-marker{font-size:12px;letter-spacing:.16em;text-transform:uppercase;margin:0 0 clamp(20px,2.5vw,36px);color:var(--chalk)}
+.services-combined .service-mosaic{gap:6px;background:var(--chalk);scroll-margin-top:85px}
+.services-combined .service-row{gap:6px}
+.services-combined .service-tile{padding:clamp(24px,4vw,64px)}
+.services-combined .service-icon{right:clamp(24px,4vw,64px);bottom:clamp(24px,4vw,64px)}
+.services-combined .is-open .service-icon{top:clamp(24px,4vw,64px);bottom:auto}
