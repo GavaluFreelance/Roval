@@ -221,3 +221,5 @@ main section[id]{scroll-margin-top:85px}
 
 /* Hero: optical adjustment of the symbol and wordmark only. */
 .hero .brand-lockup{transform:translateY(calc(clamp(8px,1vw,14px) + 15px))}
+
+img.about-portrait{display:block;object-fit:cover;height:auto;align-self:start}
