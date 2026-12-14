@@ -141,7 +141,7 @@ main section[id]{scroll-margin-top:85px}
 .section-marker{margin-bottom:clamp(10px,1.25vw,18px)}
 
 /* Approved seamless mosaic and original color placement. */
-:root{--muted-olive:#B4B29B}
+:root{--muted-olive:#B4B29B;--soft-ochre:#D6B77D}
 .services-combined .service-mosaic,.services-combined .service-row{gap:0}
 .service-3{background:var(--muted-olive);color:var(--olive)}
 @media(min-width:1000px){
@@ -160,12 +160,6 @@ main section[id]{scroll-margin-top:85px}
 .about-copy p:last-child{margin-bottom:0}
 .about h3{font:italic 400 clamp(27px,3.2vw,46px)/1.15 var(--serif);letter-spacing:-.025em;margin:0}
 .about-copy h3{margin:clamp(32px,4vw,56px) 0 20px}
-.about-chapter{background:var(--muted-olive)}
+.about-chapter{background:var(--soft-ochre)}
 @media(max-width:760px){.about-grid,.about-chapter{grid-template-columns:1fr;gap:28px}.about-portrait{max-width:420px}.about-copy h3{margin-top:32px}}
 
-/* Approved chapter composition D: continuous sand and expressive type. */
-.about-chapter{background:var(--sand);position:relative;padding-top:clamp(48px,6vw,88px)}
-.about-chapter::before{content:'';position:absolute;top:0;left:max(24px,8vw);right:max(24px,8vw);border-top:1px solid var(--sage)}
-.about-chapter h3{font-style:normal;font-size:clamp(48px,6.8vw,100px);line-height:1.04}
-.about-chapter h3 em{display:block;color:#986047;font-size:1.12em;font-style:italic}
-@media(max-width:760px){.about-chapter h3{font-size:clamp(44px,9vw,68px)}}
