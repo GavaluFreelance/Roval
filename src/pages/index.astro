@@ -116,6 +116,29 @@ const symbol = import.meta.env.BASE_URL.replace(/\/$/, '') + '/images/brand/Rova
   <script>
     const header = document.querySelector('.site-header');
     const syncHeader = () => header?.classList.toggle('is-scrolled', window.scrollY > 24);
+    const navLinks = Array.from(document.querySelectorAll<HTMLAnchorElement>('.site-nav a[href^="#"]'));
+    const navTargets = navLinks.map(link => document.getElementById(link.hash.slice(1)));
+    const syncNavigation = () => {
+      const headerBottom = header?.getBoundingClientRect().bottom ?? 0;
+      const marker = headerBottom + Math.min(120, window.innerHeight * .15);
+      let current = -1;
+      navTargets.forEach((target, i) => {
+        if (target && target.getBoundingClientRect().top <= marker) current = i;
+      });
+      if (window.scrollY > 0 && window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 2) current = navLinks.length - 1;
+      navLinks.forEach((link, i) => {
+        if (i === current) link.setAttribute('aria-current', 'location');
+        else link.removeAttribute('aria-current');
+      });
+    };
+    syncNavigation();
+    window.addEventListener('scroll', syncNavigation, { passive: true });
+    window.addEventListener('resize', syncNavigation);
+    if ('ResizeObserver' in window) {
+      const observer = new ResizeObserver(syncNavigation);
+      const main = document.querySelector('main');
+      if (main) observer.observe(main);
+    }
     syncHeader();
     window.addEventListener('scroll', syncHeader, { passive: true });
 
