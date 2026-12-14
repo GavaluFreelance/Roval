@@ -224,5 +224,3 @@ main section[id]{scroll-margin-top:var(--header-height, 85px)}
 
 img.about-portrait{display:block;object-fit:cover;height:auto;align-self:start}
 
-/* Ensure the final section can also reach the header when navigating. */
-.contact{min-height:calc(100svh - var(--header-height, 85px))}
