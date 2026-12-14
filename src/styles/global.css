@@ -134,3 +134,8 @@ main section[id]{scroll-margin-top:85px}
 .services-combined .service-tile{padding:clamp(24px,4vw,64px)}
 .services-combined .service-icon{right:clamp(24px,4vw,64px);bottom:clamp(24px,4vw,64px)}
 .services-combined .is-open .service-icon{top:clamp(24px,4vw,64px);bottom:auto}
+
+/* Warmer contrast on olive and closer section marker. */
+.services-combined .reflection,.reflection h2,.reflection-columns p,.reflection-columns p:last-child,.reflection-link,.section-marker,.service-3{color:var(--sand)}
+.reflection-link:hover span,.reflection-link:focus-visible span{background:var(--sand);color:var(--olive)}
+.section-marker{margin-bottom:clamp(10px,1.25vw,18px)}
