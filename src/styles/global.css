@@ -192,8 +192,10 @@ main section[id]{scroll-margin-top:85px}
 /* Navigation: same filled pill for hover and current section. */
 .site-nav a{isolation:isolate}
 .site-nav a[href="#ydelser"]{--nav-fill:var(--muted-olive)}
-.site-nav a[href="#arrangementer"]{--nav-fill:var(--clay)}
+.site-nav a.nav-events{--nav-fill:var(--clay)}
 .site-nav a[href="#om-roval"]{--nav-fill:var(--soft-ochre)}
 .site-nav a[href="#kontakt"]{--nav-fill:var(--sand)}
 .site-nav a::before{z-index:-1;border:0;background:var(--nav-fill)}
 .site-nav a[aria-current="location"]::before{opacity:1;transform:scale(1)}
+
+.site-nav a.is-current::before,.site-nav a[aria-current="location"]::before{opacity:1;transform:scale(1)}
