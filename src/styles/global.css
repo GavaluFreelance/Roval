@@ -81,3 +81,43 @@ main section[id]{scroll-margin-top:85px}
 .reflection-link:hover span,.reflection-link:focus-visible span{background:var(--chalk);color:var(--olive)}
 @media(max-width:600px){.reflection-columns{grid-template-columns:1fr;gap:18px}.intro-break{display:none}}
 @media(prefers-reduced-motion:reduce){.reflection-link span{transition:none}}
+
+/* Services: flexible mosaic, first design prototype. */
+.services{padding:clamp(64px,9vw,132px) max(24px,8vw)}
+.services h2{margin:0 0 16px}
+.services-intro{margin:0 0 clamp(28px,4vw,48px);font-size:clamp(16px,1.35vw,19px);line-height:1.7}
+.service-mosaic{display:grid;gap:8px;--motion:.65s cubic-bezier(.22,.8,.25,1)}
+.service-row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px;transition:grid-template-columns var(--motion)}
+.service-tile{min-width:0;position:relative;display:flex;flex-direction:column;overflow:hidden;padding:clamp(20px,3vw,42px);min-height:clamp(170px,19vw,270px);transition:min-height var(--motion)}
+.service-0{background:var(--sand);color:var(--olive)}
+.service-1{background:var(--sage);color:#202318}
+.service-2{background:var(--clay);color:#292b20}
+.service-3{background:var(--olive);color:var(--chalk)}
+.service-tile h3{margin:0;font:400 clamp(24px,3vw,44px)/1.12 var(--serif);letter-spacing:-.025em}
+.service-toggle{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;width:100%;text-align:left;color:inherit;background:none;border:0;padding:0;cursor:pointer;font:inherit;hyphens:auto;overflow-wrap:anywhere}
+.service-toggle::after{content:'';position:absolute;inset:0;z-index:1}
+.service-toggle:focus-visible{outline:2px solid currentColor;outline-offset:6px}
+.service-icon{position:absolute;bottom:clamp(20px,3vw,42px);right:clamp(20px,3vw,42px);width:44px;height:44px;border:1px solid currentColor;border-radius:50%;display:grid;place-items:center;transition:background .3s,color .3s;flex:none}
+.service-icon::before,.service-icon::after{content:'';position:absolute;width:15px;height:1px;background:currentColor;transition:transform .35s}
+.service-icon::after{transform:rotate(90deg)}
+.is-open .service-icon::after{transform:rotate(0)}
+.service-toggle:hover .service-icon{background:rgba(248,245,238,.18)}
+.service-detail{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);column-gap:clamp(18px,3vw,42px);grid-template-rows:0fr 0fr;opacity:0;visibility:hidden;overflow:hidden;transition:opacity .2s,grid-template-rows var(--motion),visibility .65s;line-height:1.7;font-size:clamp(14px,1.1vw,17px)}
+.service-detail>*{min-height:0;overflow:hidden;margin:0}
+.service-format{grid-column:1/-1;font-weight:500}
+.service-copy p{margin:0 0 1em}
+.service-topics h4{font:italic 400 24px/1.2 var(--serif);margin:0 0 12px}
+.service-topics ul{list-style:disc;padding-left:1.1em;margin:0}
+.service-topics li{margin:0 0 .45em}
+.service-tile.is-open .service-toggle::after{inset:0 0 auto;height:100px}
+.service-tile.is-open .service-toggle{padding-right:54px}
+.service-tile.is-open .service-icon{bottom:auto;top:clamp(20px,3vw,42px)}
+.service-tile.is-open .service-detail{grid-template-rows:auto auto;opacity:1;visibility:visible;margin-top:24px;row-gap:20px;transition:opacity .35s .35s,visibility 0s}
+@media(min-width:1000px){
+.service-mosaic[data-active="0"] .service-row:first-child,.service-mosaic[data-active="2"] .service-row:last-child{grid-template-columns:minmax(0,2fr) minmax(0,1fr)}
+.service-mosaic[data-active="1"] .service-row:first-child,.service-mosaic[data-active="3"] .service-row:last-child{grid-template-columns:minmax(0,1fr) minmax(0,2fr)}
+.service-mosaic[data-active="0"] .service-row:last-child .service-tile,.service-mosaic[data-active="1"] .service-row:last-child .service-tile,.service-mosaic[data-active="2"] .service-row:first-child .service-tile,.service-mosaic[data-active="3"] .service-row:first-child .service-tile{min-height:150px}
+}
+@media(max-width:999px){.service-detail{grid-template-columns:1fr;grid-template-rows:0fr 0fr 0fr}.service-tile.is-open .service-detail{grid-template-rows:auto auto auto}.service-tile h3{font-size:clamp(22px,3.2vw,34px)}}
+@media(max-width:600px){.service-row{grid-template-columns:1fr}.service-tile{min-height:130px}.service-icon{width:36px;height:36px}.service-tile h3{padding-right:38px}}
+@media(prefers-reduced-motion:reduce){.service-row,.service-tile,.service-detail,.service-tile.is-open .service-detail,.service-icon,.service-icon::after{transition:none}}
