@@ -99,6 +99,16 @@ const symbol = import.meta.env.BASE_URL.replace(/\/$/, '') + '/images/brand/Rova
           </div>
         </div>
       </div>
+      <div class="competence-band" aria-label="Faglige kompetencer">
+        <div class="competence-track">
+          {[0, 1].map(copy => (
+            <ul class="competence-sequence" aria-hidden={copy === 1 ? 'true' : undefined}>
+              {['Anatomi og fysiologi', 'Massageterapi', 'Kropsbevidsthed', 'Pædagogik', 'Vidensformidling', 'Massøruddannelse for blinde'].map(item => <li>{item}<span aria-hidden="true">•</span></li>)}
+            </ul>
+          ))}
+        </div>
+        <button class="competence-pause" type="button" aria-label="Sæt kompetencebånd på pause" aria-pressed="false">Ⅱ</button>
+      </div>
       <div class="about-chapter">
         <h3>Et nyt kapitel</h3>
         <div class="about-copy">
@@ -171,6 +181,15 @@ const symbol = import.meta.env.BASE_URL.replace(/\/$/, '') + '/images/brand/Rova
     }
     syncHeader();
     window.addEventListener('scroll', syncHeader, { passive: true });
+
+    const competenceBand = document.querySelector<HTMLElement>('.competence-band');
+    const competencePause = competenceBand?.querySelector<HTMLButtonElement>('.competence-pause');
+    competencePause?.addEventListener('click', () => {
+      const paused = competenceBand?.classList.toggle('is-paused') ?? false;
+      competencePause.setAttribute('aria-pressed', String(paused));
+      competencePause.setAttribute('aria-label', paused ? 'Afspil kompetencebånd' : 'Sæt kompetencebånd på pause');
+      competencePause.textContent = paused ? '▶' : 'Ⅱ';
+    });
 
     const mosaic = document.querySelector<HTMLElement>('.service-mosaic');
     if (mosaic) {
