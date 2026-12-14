@@ -121,3 +121,6 @@ main section[id]{scroll-margin-top:85px}
 @media(max-width:999px){.service-detail{grid-template-columns:1fr;grid-template-rows:0fr 0fr 0fr}.service-tile.is-open .service-detail{grid-template-rows:auto auto auto}.service-tile h3{font-size:clamp(22px,3.2vw,34px)}}
 @media(max-width:600px){.service-row{grid-template-columns:1fr}.service-tile{min-height:130px}.service-icon{width:36px;height:36px}.service-tile h3{padding-right:38px}}
 @media(prefers-reduced-motion:reduce){.service-row,.service-tile,.service-detail,.service-tile.is-open .service-detail,.service-icon,.service-icon::after{transition:none}}
+
+/* Approved audience heading typography. */
+.service-tile h3{font-style:italic}
