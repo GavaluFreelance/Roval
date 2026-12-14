@@ -150,6 +150,12 @@ const symbol = import.meta.env.BASE_URL.replace(/\/$/, '') + '/images/brand/Rova
         else link.removeAttribute('aria-current');
       });
     };
+    document.querySelector('.site-nav a[href="#kontakt"]')?.addEventListener('click', (event) => {
+      if (event instanceof MouseEvent && (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey)) return;
+      event.preventDefault();
+      if (location.hash !== '#kontakt') history.pushState(null, '', '#kontakt');
+      window.scrollTo({ top: document.documentElement.scrollHeight, behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+    });
     syncNavigation();
     window.addEventListener('load', syncNavigation);
     window.addEventListener('pageshow', syncNavigation);
