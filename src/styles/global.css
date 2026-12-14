@@ -243,3 +243,6 @@ img.about-portrait{display:block;object-fit:cover;height:auto;align-self:start}
 .competence-pause{position:absolute;bottom:4px;left:50%;transform:translateX(-50%);opacity:0}
 .competence-pause:focus-visible{opacity:1}
 @media(prefers-reduced-motion:reduce){.competence-sequence{padding-inline:0}}
+
+/* Taller portrait on desktop, retaining the original mobile crop. */
+@media(min-width:761px){.about-grid{position:relative}.about-grid img.about-portrait{height:100%;min-height:0;aspect-ratio:auto;object-fit:cover;object-position:center;align-self:stretch}.about-grid{grid-template-rows:auto}.about-grid img.about-portrait{position:absolute;inset:0 auto 0 0;width:calc((100% - clamp(32px,6vw,96px)) * .425)}.about-grid>.about-copy{grid-column:2}}
