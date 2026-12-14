@@ -139,3 +139,11 @@ main section[id]{scroll-margin-top:85px}
 .services-combined .reflection,.reflection h2,.reflection-columns p,.reflection-columns p:last-child,.reflection-link,.section-marker,.service-3{color:var(--sand)}
 .reflection-link:hover span,.reflection-link:focus-visible span{background:var(--sand);color:var(--olive)}
 .section-marker{margin-bottom:clamp(10px,1.25vw,18px)}
+
+/* Approved seamless mosaic and original color placement. */
+:root{--muted-olive:#B4B29B}
+.services-combined .service-mosaic,.services-combined .service-row{gap:0}
+.service-3{background:var(--muted-olive);color:var(--olive)}
+@media(min-width:1000px){
+  .service-mosaic[data-active="-1"] .service-tile{min-height:clamp(210px,23vw,330px)}
+}
