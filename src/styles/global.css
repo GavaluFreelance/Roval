@@ -162,3 +162,10 @@ main section[id]{scroll-margin-top:85px}
 .about-copy h3{margin:clamp(32px,4vw,56px) 0 20px}
 .about-chapter{background:var(--muted-olive)}
 @media(max-width:760px){.about-grid,.about-chapter{grid-template-columns:1fr;gap:28px}.about-portrait{max-width:420px}.about-copy h3{margin-top:32px}}
+
+/* Approved chapter composition D: continuous sand and expressive type. */
+.about-chapter{background:var(--sand);position:relative;padding-top:clamp(48px,6vw,88px)}
+.about-chapter::before{content:'';position:absolute;top:0;left:max(24px,8vw);right:max(24px,8vw);border-top:1px solid var(--sage)}
+.about-chapter h3{font-style:normal;font-size:clamp(48px,6.8vw,100px);line-height:1.04}
+.about-chapter h3 em{display:block;color:#986047;font-size:1.12em;font-style:italic}
+@media(max-width:760px){.about-chapter h3{font-size:clamp(44px,9vw,68px)}}
