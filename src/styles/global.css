@@ -218,3 +218,6 @@ main section[id]{scroll-margin-top:85px}
 @media(min-width:1000px){.service-inner{width:calc(66.6667cqw - 2 * clamp(24px,4vw,64px))}}
 @media(max-width:999px){.service-inner{grid-template-columns:minmax(0,1fr)}}
 @media(prefers-reduced-motion:reduce){.service-detail,.service-tile.is-open .service-detail{transition:none}}
+
+/* Hero: optical adjustment of the symbol and wordmark only. */
+.hero .brand-lockup{transform:translateY(clamp(8px,1vw,14px))}
