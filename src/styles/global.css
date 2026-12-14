@@ -188,3 +188,12 @@ main section[id]{scroll-margin-top:85px}
 .service-1{--tile-accent:var(--sage)}
 .service-2{--tile-accent:var(--clay)}
 .service-3{--tile-accent:var(--muted-olive)}
+
+/* Navigation: same filled pill for hover and current section. */
+.site-nav a{isolation:isolate}
+.site-nav a[href="#ydelser"]{--nav-fill:var(--muted-olive)}
+.site-nav a[href="#arrangementer"]{--nav-fill:var(--clay)}
+.site-nav a[href="#om-roval"]{--nav-fill:var(--soft-ochre)}
+.site-nav a[href="#kontakt"]{--nav-fill:var(--sand)}
+.site-nav a::before{z-index:-1;border:0;background:var(--nav-fill)}
+.site-nav a[aria-current="location"]::before{opacity:1;transform:scale(1)}
