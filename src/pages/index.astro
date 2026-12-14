@@ -104,15 +104,18 @@ const symbol = import.meta.env.BASE_URL.replace(/\/$/, '') + '/images/brand/Rova
       <h2 id="contact-heading">Kontakt</h2>
       <div class="contact-copy">
         <p>Har du spørgsmål, en idé til et arrangement eller et ønske om et foredrag, en workshop eller faglig sparring?</p>
-        <p>Du er velkommen til at tage kontakt. Indhold og format kan tilpasses jeres ønsker, behov og faglige udgangspunkt.</p>
+        <p>Du er velkommen til at tage kontakt med spørgsmål til indhold, format og tilrettelæggelse. Foredrag og workshops kan tilpasses den enkelte målgruppe og det konkrete arrangement.</p>
         <div class="contact-details">
           <h3>Robie Valenzuela</h3>
-          <div class="contact-channels"><span>E-mail</span><span class="contact-dot" aria-hidden="true"></span><span>Telefon</span></div>
+          <p>E-mail</p>
+          <p>Telefon</p>
         </div>
       </div>
-      <img class="contact-symbol" src={symbol} alt="Rovals symbol" width="2048" height="735" />
     </section>
   </main>
+  <footer class="site-footer" aria-label="Virksomhedsoplysninger">
+    <span>CVR-nr.</span><span class="footer-dot" aria-hidden="true">·</span><span>Adresse</span><span class="footer-dot" aria-hidden="true">·</span><span>Postnr. og by</span><span class="footer-dot" aria-hidden="true">·</span><span>Privatlivspolitik</span>
+  </footer>
   <script>
     const header = document.querySelector('.site-header');
     const syncHeader = () => header?.classList.toggle('is-scrolled', window.scrollY > 24);
