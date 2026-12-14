@@ -7,7 +7,7 @@ const symbol = import.meta.env.BASE_URL.replace(/\/$/, '') + '/images/brand/Rova
     <a class="wordmark" href="#top" aria-label="Roval – tilbage til toppen">ROVAL</a>
     <nav class="site-nav" aria-label="Hovedmenu">
       <a href="#ydelser">Ydelser</a>
-      <a class="nav-events" href="https://luma.com/" target="_blank" rel="noopener noreferrer">Kalender</a>
+      <a class="nav-events" data-scroll-target="arrangementer" href="https://luma.com/" target="_blank" rel="noopener noreferrer">Kalender</a>
       <a href="#om-roval">Om Roval</a>
       <a href="#kontakt">Kontakt</a>
     </nav>
@@ -134,8 +134,8 @@ const symbol = import.meta.env.BASE_URL.replace(/\/$/, '') + '/images/brand/Rova
     window.addEventListener('load', syncHeaderHeight);
     if (header && 'ResizeObserver' in window) new ResizeObserver(syncHeaderHeight).observe(header);
     const syncHeader = () => header?.classList.toggle('is-scrolled', window.scrollY > 24);
-    const navLinks = Array.from(document.querySelectorAll<HTMLAnchorElement>('.site-nav a[href^="#"]'));
-    const navTargets = navLinks.map(link => document.getElementById(link.getAttribute('href')!.slice(1)));
+    const navLinks = Array.from(document.querySelectorAll<HTMLAnchorElement>('.site-nav a[href^="#"], .site-nav a[data-scroll-target]'));
+    const navTargets = navLinks.map(link => document.getElementById(link.dataset.scrollTarget ?? link.getAttribute('href')!.slice(1)));
     const syncNavigation = () => {
       const headerBottom = header?.getBoundingClientRect().bottom ?? 0;
       const marker = Math.max(headerBottom + 24, window.innerHeight * .35);
@@ -143,6 +143,9 @@ const symbol = import.meta.env.BASE_URL.replace(/\/$/, '') + '/images/brand/Rova
       navTargets.forEach((target, i) => {
         if (target && target.getBoundingClientRect().top <= marker) current = i;
       });
+      const calendarIndex = navLinks.findIndex(link => link.dataset.scrollTarget === 'arrangementer');
+      const calendarRect = navTargets[calendarIndex]?.getBoundingClientRect();
+      if (calendarRect && calendarRect.top <= marker && calendarRect.bottom > headerBottom) current = calendarIndex;
       if (window.scrollY > 0 && window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 2) current = navLinks.length - 1;
       navLinks.forEach((link, i) => {
         link.classList.toggle('is-current', i === current);
