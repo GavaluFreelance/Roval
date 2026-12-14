@@ -28,7 +28,48 @@ const symbol = import.meta.env.BASE_URL.replace(/\/$/, '') + '/images/brand/Rova
       </div>
       <a class="reflection-link" href="#ydelser">Udforsk mulighederne <span aria-hidden="true">↓</span></a>
     </section>
-    <section id="ydelser" class="nav-placeholder"><h2>Ydelser</h2></section>
+    <section id="ydelser" class="services" aria-labelledby="services-heading">
+      <h2 id="services-heading">Ydelser</h2>
+      <p class="services-intro">Foredrag og workshops tilpasset den enkelte målgruppe.</p>
+      <div class="service-mosaic" data-active="-1">
+        <div class="service-row">
+          <article class="service-tile service-0">
+            <h3><button type="button" class="service-toggle" aria-expanded="false" aria-controls="service-detail-0"><span>Virksomheder</span><span class="service-icon" aria-hidden="true"></span></button></h3>
+            <div class="service-detail" id="service-detail-0" inert>
+              <p class="service-format">Foredrag og workshops</p>
+              <div class="service-copy"><p>I et arbejdsliv præget af højt tempo og mange krav kan kropsbevidsthed være en værdifuld ressource for både den enkelte og fællesskabet.</p><p>Roval formidler viden om kroppens betydning for vores trivsel, nærvær og relationer i arbejdslivet. Gennem faglig indsigt og praktiske redskaber får medarbejderne mulighed for at styrke kontakten til sig selv og deres bevidsthed i mødet med andre.</p></div>
+              <div class="service-topics"><h4>Temaer</h4><ul><li>Stress og kroppens signaler</li><li>Kroppens betydning for vores energi og trivsel</li><li>Nærvær og personlige grænser</li><li>Menneskelige relationer og arbejdsfællesskab</li></ul></div>
+            </div>
+          </article>
+          <article class="service-tile service-1">
+            <h3><button type="button" class="service-toggle" aria-expanded="false" aria-controls="service-detail-1"><span>Unge og uddannelsesinstitutioner</span><span class="service-icon" aria-hidden="true"></span></button></h3>
+            <div class="service-detail" id="service-detail-1" inert>
+              <p class="service-format">Foredrag og workshops</p>
+              <div class="service-copy"><p>Ungdommen er en tid, hvor vores identitet, selvforståelse og relationer er under udvikling. En forståelse af sammenhængen mellem krop og sind kan give nye perspektiver på, hvordan vi oplever os selv og møder andre.</p><p>Gennem viden, refleksion og praktiske øvelser formidler Roval et syn på kroppen som noget, vi oplever og forstår os selv igennem, frem for noget, vi skal vurdere. Herigennem får de unge mulighed for at udvikle en større bevidsthed om sig selv, deres behov og grænser samt deres relationer til andre.</p></div>
+              <div class="service-topics"><h4>Temaer</h4><ul><li>Kroppen og vores selvforståelse</li><li>Samspillet mellem krop, tanker og følelser</li><li>At mærke og respektere egne og andres grænser</li><li>Nærvær, relationer og fællesskab</li></ul></div>
+            </div>
+          </article>
+        </div>
+        <div class="service-row">
+          <article class="service-tile service-2">
+            <h3><button type="button" class="service-toggle" aria-expanded="false" aria-controls="service-detail-2"><span>Mennesker i livsovergange</span><span class="service-icon" aria-hidden="true"></span></button></h3>
+            <div class="service-detail" id="service-detail-2" inert>
+              <p class="service-format">Workshops og mindre kursusforløb</p>
+              <div class="service-copy"><p>Livet byder på forandringer, der kan åbne for nye perspektiver på, hvem vi er, og hvad vi ønsker.</p><p>Gennem viden, refleksion og praktiske øvelser sætter Roval fokus på kroppens betydning i disse overgange. Du får mulighed for at udvikle din kropsbevidsthed og lære at bruge kroppen som et redskab til at lytte til dig selv, forstå dine behov og orientere dig i nye livssituationer.</p></div>
+              <div class="service-topics"><h4>Temaer</h4><ul><li>Kroppen som redskab til selvforståelse</li><li>Samspillet mellem krop, tanker og følelser</li><li>At mærke egne behov og grænser</li><li>Nærvær i perioder med forandring</li><li>Identitet og personlig udvikling</li></ul></div>
+            </div>
+          </article>
+          <article class="service-tile service-3">
+            <h3><button type="button" class="service-toggle" aria-expanded="false" aria-controls="service-detail-3"><span>Fagprofessionelle</span><span class="service-icon" aria-hidden="true"></span></button></h3>
+            <div class="service-detail" id="service-detail-3" inert>
+              <p class="service-format">Foredrag, workshops og faglig sparring</p>
+              <div class="service-copy"><p>Disse tilbud henvender sig til massører, kropsterapeuter, massageuddannelser og øvrige fagprofessionelle, der ønsker faglig inspiration og videreudvikling af deres kompetencer inden for kropsbehandling.</p><p>Undervisningen kombinerer teori og praksis med fokus på behandlingsteknik, berøring, kropsforståelse og behandlerens bevidsthed i mødet med klienten. Indhold og fagligt niveau tilpasses deltagernes erfaring og ønsker.</p></div>
+              <div class="service-topics"><h4>Temaer</h4><ul><li>Anatomi, fysiologi og holistisk kropsforståelse</li><li>Behandlingsteknik og berøringens kvaliteter</li><li>Behandlerens kropsbevidsthed og nærvær</li><li>Samspillet mellem teknik, intuition og faglig vurdering</li><li>Behandlingsforståelse og faglig kvalitet</li></ul></div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
     <section id="om-roval" class="nav-placeholder"><h2>Om Roval</h2></section>
     <section id="kontakt" class="nav-placeholder"><h2>Kontakt</h2></section>
   </main>
@@ -37,5 +78,33 @@ const symbol = import.meta.env.BASE_URL.replace(/\/$/, '') + '/images/brand/Rova
     const syncHeader = () => header?.classList.toggle('is-scrolled', window.scrollY > 24);
     syncHeader();
     window.addEventListener('scroll', syncHeader, { passive: true });
+
+    const mosaic = document.querySelector<HTMLElement>('.service-mosaic');
+    if (mosaic) {
+      const tiles = Array.from(mosaic.querySelectorAll<HTMLElement>('.service-tile'));
+      const buttons = tiles.map(tile => tile.querySelector<HTMLButtonElement>('.service-toggle')!);
+      let active = -1;
+      const sync = () => {
+        mosaic.dataset.active = String(active);
+        tiles.forEach((tile, i) => {
+          const open = i === active;
+          tile.classList.toggle('is-open', open);
+          buttons[i].setAttribute('aria-expanded', String(open));
+          tile.querySelector<HTMLElement>('.service-detail')!.inert = !open;
+        });
+      };
+      buttons.forEach((button, i) => button.addEventListener('click', () => {
+        active = active === i ? -1 : i;
+        sync();
+      }));
+      mosaic.addEventListener('keydown', event => {
+        if (event.key === 'Escape' && active !== -1) {
+          const previous = active;
+          active = -1;
+          sync();
+          buttons[previous].focus();
+        }
+      });
+    }
   </script>
 </BaseLayout>
