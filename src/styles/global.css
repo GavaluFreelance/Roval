@@ -65,7 +65,7 @@ a:focus-visible{outline:2px solid currentColor;outline-offset:5px}
 .site-nav a:hover::before,.site-nav a:focus-visible::before{opacity:1;transform:scale(1)}
 .down{transition:background .3s,color .3s}
 .down:hover,.down:focus-visible{background:var(--olive);color:var(--chalk)}
-main section[id]{scroll-margin-top:85px}
+main section[id]{scroll-margin-top:var(--header-height, 85px)}
 .nav-placeholder{padding:64px max(24px,12vw);min-height:180px}
 @media(max-width:600px){.site-header{padding:10px 12px;gap:8px}.site-header .wordmark{font-size:20px}.site-nav{gap:0}.site-nav a{font-size:11px;padding:12px 7px}.hero{padding-top:90px}}
 @media(prefers-reduced-motion:reduce){.site-header,.site-nav a::before,.down{transition:none}}
@@ -129,7 +129,7 @@ main section[id]{scroll-margin-top:85px}
 .services-combined{background:var(--olive)}
 .services-combined .reflection{padding-bottom:clamp(48px,6vw,88px)}
 .section-marker{font-size:12px;letter-spacing:.16em;text-transform:uppercase;margin:0 0 clamp(20px,2.5vw,36px);color:var(--chalk)}
-.services-combined .service-mosaic{gap:6px;background:var(--chalk);scroll-margin-top:85px}
+.services-combined .service-mosaic{gap:6px;background:var(--chalk);scroll-margin-top:var(--header-height, 85px)}
 .services-combined .service-row{gap:6px}
 .services-combined .service-tile{padding:clamp(24px,4vw,64px)}
 .services-combined .service-icon{right:clamp(24px,4vw,64px);bottom:clamp(24px,4vw,64px)}
@@ -174,7 +174,7 @@ main section[id]{scroll-margin-top:85px}
 .contact-details p{margin:0 0 4px}
 
 /* Arrangements: integrated closing band for Ydelser. */
-.events-band{position:relative;display:grid;place-items:center;min-height:clamp(84px,8.5vw,124px);padding:20px calc(clamp(24px,4vw,64px) + 52px);background:var(--olive);color:var(--sand);text-decoration:none;text-align:center;font-size:clamp(15px,1.35vw,19px);scroll-margin-top:85px}
+.events-band{position:relative;display:grid;place-items:center;min-height:clamp(84px,8.5vw,124px);padding:20px calc(clamp(24px,4vw,64px) + 52px);background:var(--olive);color:var(--sand);text-decoration:none;text-align:center;font-size:clamp(15px,1.35vw,19px);scroll-margin-top:var(--header-height, 85px)}
 .events-icon{position:absolute;right:clamp(24px,4vw,64px);top:50%;transform:translateY(-50%);width:44px;height:44px;border:1px solid currentColor;border-radius:50%;display:grid;place-items:center;transition:background .3s,color .3s}
 .events-icon svg{transition:transform .3s ease}
 .events-band:hover .events-icon,.events-band:focus-visible .events-icon{background:var(--sand);color:var(--olive)}
@@ -223,3 +223,6 @@ main section[id]{scroll-margin-top:85px}
 .hero .brand-lockup{transform:translateY(calc(clamp(8px,1vw,14px) + 15px))}
 
 img.about-portrait{display:block;object-fit:cover;height:auto;align-self:start}
+
+/* Ensure the final section can also reach the header when navigating. */
+.contact{min-height:calc(100svh - var(--header-height, 85px))}
