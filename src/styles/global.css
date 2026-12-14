@@ -200,10 +200,8 @@ main section[id]{scroll-margin-top:85px}
 
 .site-nav a.is-current::before,.site-nav a[aria-current="location"]::before{opacity:1;transform:scale(1)}
 
-/* Contact: centered composition with left-aligned reading column. */
-.contact h2{max-width:none;text-align:center}
-.contact-copy{margin-inline:auto;text-align:left}
-.contact-details{text-align:center}
-.contact-channels{display:flex;align-items:center;justify-content:center;gap:clamp(20px,4vw,56px);flex-wrap:wrap}
-.contact-dot{width:6px;height:6px;border-radius:50%;background:var(--sage);flex:none}
-.contact-symbol{display:block;width:clamp(100px,12vw,180px);height:auto;margin:clamp(48px,7vw,100px) auto 0}
+/* Quiet closing band with business information. */
+.contact{padding-bottom:clamp(48px,6vw,88px)}
+.site-footer{background:var(--muted-olive);color:var(--olive);display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:8px 18px;padding:20px 24px;font-size:12px;line-height:1.5;text-align:center}
+.footer-dot{flex:none}
+@media(max-width:600px){.site-footer{gap:6px 10px;padding:16px 20px;font-size:11px}}
