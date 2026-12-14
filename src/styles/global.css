@@ -224,3 +224,16 @@ main section[id]{scroll-margin-top:var(--header-height, 85px)}
 
 img.about-portrait{display:block;object-fit:cover;height:auto;align-self:start}
 
+
+/* Integrated, quiet competence ticker below the biography. */
+.about-main{padding-bottom:clamp(36px,5vw,72px)}
+.competence-band{position:relative;overflow:hidden;padding:0 0 clamp(44px,6vw,88px);background:var(--sand);color:var(--olive)}
+.competence-track{display:flex;width:max-content;animation:competence-scroll 40s linear infinite}
+.competence-sequence{display:flex;align-items:center;flex:none;list-style:none;padding:0;margin:0;font:italic 400 clamp(22px,2.4vw,34px)/1.4 var(--serif);letter-spacing:0}
+.competence-sequence li{display:flex;align-items:center;white-space:nowrap;gap:clamp(24px,3vw,48px);padding-right:clamp(24px,3vw,48px)}
+.competence-sequence li span{color:var(--clay);font-style:normal}
+@keyframes competence-scroll{to{transform:translateX(-50%)}}
+.competence-band:hover .competence-track,.competence-band:focus-within .competence-track,.competence-band.is-paused .competence-track{animation-play-state:paused}
+.competence-pause{display:block;margin:12px auto 0;border:0;background:transparent;color:inherit;font:14px var(--sans);cursor:pointer;padding:4px 12px}
+.competence-pause:focus-visible{outline:1px solid currentColor;outline-offset:3px}
+@media(prefers-reduced-motion:reduce){.competence-track{animation:none;width:100%}.competence-sequence{flex-wrap:wrap;justify-content:center;gap:12px;width:100%;padding-inline:24px}.competence-sequence[aria-hidden="true"],.competence-pause{display:none}.competence-sequence li{white-space:normal;padding:0;gap:12px}}
