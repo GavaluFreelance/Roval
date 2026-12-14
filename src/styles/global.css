@@ -237,3 +237,9 @@ img.about-portrait{display:block;object-fit:cover;height:auto;align-self:start}
 .competence-pause{display:block;margin:12px auto 0;border:0;background:transparent;color:inherit;font:14px var(--sans);cursor:pointer;padding:4px 12px}
 .competence-pause:focus-visible{outline:1px solid currentColor;outline-offset:3px}
 @media(prefers-reduced-motion:reduce){.competence-track{animation:none;width:100%}.competence-sequence{flex-wrap:wrap;justify-content:center;gap:12px;width:100%;padding-inline:24px}.competence-sequence[aria-hidden="true"],.competence-pause{display:none}.competence-sequence li{white-space:normal;padding:0;gap:12px}}
+
+/* Align competence ticker with the biography margins and tighten the transition. */
+.competence-band{margin-inline:max(24px,8vw);padding-bottom:clamp(24px,3vw,44px)}
+.competence-pause{position:absolute;bottom:4px;left:50%;transform:translateX(-50%);opacity:0}
+.competence-pause:focus-visible{opacity:1}
+@media(prefers-reduced-motion:reduce){.competence-sequence{padding-inline:0}}
