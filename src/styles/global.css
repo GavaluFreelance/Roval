@@ -630,3 +630,78 @@ img.about-portrait{display:block;object-fit:cover;height:auto;align-self:start}
   .about-approach-layout{grid-template-columns:1fr;row-gap:28px}
   .about-approach-profile .about-portrait{max-width:520px;aspect-ratio:4/3}
 }
+
+
+/* Final composition pass: portrait left in Tilgang, compact two-column CV. */
+.about-approach-layout{
+  grid-template-columns:minmax(240px,.78fr) minmax(0,1.22fr);
+  column-gap:clamp(36px,6vw,88px);
+  align-items:start;
+}
+.about-approach-profile .about-portrait{
+  aspect-ratio:4/5;
+  max-height:460px;
+  object-position:center 35%;
+}
+.about-approach-layout .about-approach-copy{
+  max-width:760px;
+  padding-top:2px;
+}
+.about-cv-grid{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  column-gap:clamp(32px,5vw,76px);
+  row-gap:0;
+  align-items:start;
+}
+.about-cv-column{
+  display:grid;
+  align-content:start;
+  row-gap:clamp(30px,3.5vw,46px);
+  min-width:0;
+}
+.about-cv-group{min-width:0}
+.about-cv-group h4{
+  margin:0 0 14px;
+  font:600 clamp(13px,1.05vw,15px)/1.4 var(--sans);
+  letter-spacing:.035em;
+  text-transform:uppercase;
+}
+.about-cv-group .about-cv-row{
+  display:grid;
+  grid-template-columns:minmax(64px,.38fr) minmax(0,1fr);
+  column-gap:clamp(12px,1.5vw,22px);
+  align-items:start;
+  min-height:0;
+  padding:11px 0;
+  border-top:1px solid rgba(61,64,45,.22);
+}
+.about-cv-group .about-cv-row:first-of-type{border-top:0;padding-top:0}
+.about-cv-group .about-cv-row>div{
+  display:grid;
+  gap:2px;
+  font:300 clamp(14px,1.08vw,16px)/1.55 var(--sans);
+}
+.about-cv-group .about-cv-row strong{font-weight:500}
+.about-cv-group .about-cv-row>div span{font-weight:300}
+.about-cv-group .about-cv-year{
+  font:400 clamp(12px,.95vw,14px)/1.6 var(--sans);
+}
+.about-cv-group ul{
+  row-gap:7px;
+  font:300 clamp(14px,1.08vw,16px)/1.55 var(--sans);
+}
+.about-cv-group p{
+  font:300 clamp(14px,1.08vw,16px)/1.55 var(--sans);
+}
+.about-cv-note{
+  margin-top:clamp(26px,3vw,38px);
+  padding-top:0;
+  border:0;
+}
+@media(max-width:760px){
+  .about-approach-layout{grid-template-columns:1fr;row-gap:28px}
+  .about-approach-profile .about-portrait{max-width:520px;aspect-ratio:4/3}
+  .about-cv-grid{grid-template-columns:1fr;row-gap:32px}
+  .about-cv-column{row-gap:28px}
+}
