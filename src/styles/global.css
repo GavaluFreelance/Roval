@@ -289,10 +289,12 @@ img.about-portrait{display:block;object-fit:cover;height:auto;align-self:start}
 /* Om Roval — approved ochre section and expanding two-column accordion. */
 :root{
   --about-ochre:#D6B77D;
+  --about-ochre-deep:#C5A365;
+  --about-sand:#E5D9C9;
   --about-heading-accent:#A65F48;
 }
 .about-redesign{
-  background:var(--about-ochre);
+  background:var(--about-sand);
   color:var(--olive);
   scroll-margin-top:var(--header-height,85px);
 }
@@ -347,10 +349,15 @@ img.about-portrait{display:block;object-fit:cover;height:auto;align-self:start}
   padding:clamp(24px,4vw,64px);
   background:var(--about-ochre);
   color:var(--olive);
+  --about-panel-color:var(--about-ochre);
   transition:min-height .5s cubic-bezier(.25,.46,.45,.94);
 }
 .about-accordion[data-open="0"] .about-panel:first-child,
 .about-accordion[data-open="1"] .about-panel:last-child{min-height:460px}
+.about-panel:nth-child(2){
+  background:var(--about-ochre-deep);
+  --about-panel-color:var(--about-ochre-deep);
+}
 .about-panel-head{
   display:flex;
   align-items:flex-start;
@@ -380,7 +387,7 @@ img.about-portrait{display:block;object-fit:cover;height:auto;align-self:start}
 }
 .about-toggle:hover,.about-toggle:focus-visible{
   background:var(--olive);
-  color:var(--about-ochre);
+  color:var(--about-panel-color);
 }
 .about-toggle-symbol{font:300 27px/1 var(--sans)}
 .about-panel-content{
