@@ -1,7 +1,7 @@
 @import url('https://fonts.googleapis.com/css2?family=Manrope:wght@200..800&display=swap');
 @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400&display=swap');
 @import "tailwindcss";
-:root{--chalk:#F8F5EE;--sand:#E5D9C9;--clay:#CB9075;--type-clay:#C98363;--type-ochre:#CDA85D;--type-olive:#4F5338;--sage:#858972;--olive:#3D402D;--serif:Georgia,'Times New Roman',serif;--sans:Manrope,system-ui,sans-serif}
+:root{--chalk:#F8F5EE;--sand:#E5D9C9;--clay:#CB9075;--type-clay:#C98363;--type-ochre:#CDA85D;--type-olive:#464A32;--sage:#858972;--olive:#3D402D;--serif:Georgia,'Times New Roman',serif;--sans:Manrope,system-ui,sans-serif}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
 body{margin:0;background:var(--chalk);color:var(--olive);font-family:var(--sans);font-weight:300;letter-spacing:.045em}
