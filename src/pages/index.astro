@@ -133,8 +133,8 @@ const portrait = import.meta.env.BASE_URL.replace(/\/$/, '') + '/images/brand/Pb
               </div>
 
               <div class="about-cv-grid">
-                <div class="about-cv-column">
-                  <div class="about-cv-group">
+                <div class="about-cv-rowgroup">
+                  <div class="about-cv-cell">
                     <h4>Faglig erfaring</h4>
                     <div class="about-cv-row">
                       <span class="about-cv-year">Årstal</span>
@@ -149,8 +149,16 @@ const portrait = import.meta.env.BASE_URL.replace(/\/$/, '') + '/images/brand/Pb
                       <div><strong>Undervisning og uddannelse</strong><span>Udvikling af massagefaget</span></div>
                     </div>
                   </div>
+                  <div class="about-cv-cell about-cv-photo-cell">
+                    <div class="about-profile">
+                      <img class="about-portrait" src={portrait} alt="Portræt af Robie Valenzuela" loading="lazy" />
+                      <p class="about-profile-name">Robie Valenzuela</p>
+                    </div>
+                  </div>
+                </div>
 
-                  <div class="about-cv-group">
+                <div class="about-cv-rowgroup">
+                  <div class="about-cv-cell">
                     <h4>Undervisning</h4>
                     <ul>
                       <li>Uddannelse af kommende massører</li>
@@ -158,15 +166,7 @@ const portrait = import.meta.env.BASE_URL.replace(/\/$/, '') + '/images/brand/Pb
                       <li>Undervisning af erfarne behandlere</li>
                     </ul>
                   </div>
-                </div>
-
-                <div class="about-cv-column">
-                  <div class="about-profile">
-                    <img class="about-portrait" src={portrait} alt="Portræt af Robie Valenzuela" loading="lazy" />
-                    <p class="about-profile-name">Robie Valenzuela</p>
-                  </div>
-
-                  <div class="about-cv-group">
+                  <div class="about-cv-cell">
                     <h4>Faglige kompetencer</h4>
                     <ul>
                       <li>Anatomi og fysiologi</li>
@@ -176,11 +176,14 @@ const portrait = import.meta.env.BASE_URL.replace(/\/$/, '') + '/images/brand/Pb
                       <li>Helhedsorienteret kropsforståelse</li>
                     </ul>
                   </div>
+                </div>
 
-                  <div class="about-cv-group">
+                <div class="about-cv-rowgroup about-cv-last-row">
+                  <div class="about-cv-cell">
                     <h4>Uddannelse &amp; kurser</h4>
-                    <p>Udfyldes med Robies uddannelser, kurser og relevante certificeringer.</p>
+                    <p>Uddannelser, kurser og relevante certificeringer med årstal.</p>
                   </div>
+                  <div class="about-cv-cell"></div>
                 </div>
               </div>
               <p class="about-cv-note">Årstal og øvrige CV-oplysninger udfyldes og kvalitetssikres sammen med Robie.</p>
