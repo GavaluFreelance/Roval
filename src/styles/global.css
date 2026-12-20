@@ -74,7 +74,7 @@ main section[id]{scroll-margin-top:var(--header-height, 85px)}
 .reflection{padding:clamp(64px,9vw,132px) max(24px,8vw);color:var(--chalk)}
 .reflection h2{color:var(--chalk);font-size:clamp(36px,5.5vw,76px);line-height:1.04;max-width:none;margin:0 0 clamp(28px,4vw,56px)}
 .reflection h2 em{color:var(--clay)}
-.reflection-columns{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8%;max-width:1100px}
+.reflection-columns{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0}
 .reflection-columns p,.reflection-columns p:last-child{color:var(--chalk);font-size:clamp(16px,1.35vw,19px);line-height:1.85;margin:0;max-width: none}
 .reflection-link{display:inline-flex;align-items:center;gap:14px;color:var(--chalk);text-decoration:none;font-size:14px;margin-top:clamp(28px,4vw,48px)}
 .reflection-link span{display:grid;place-items:center;width:44px;height:44px;border:1px solid var(--sage);border-radius:50%;font-size:22px;transition:background .35s,color .35s}
@@ -152,21 +152,21 @@ main section[id]{scroll-margin-top:var(--header-height, 85px)}
 .about{background:var(--sand);color:var(--olive)}
 .about-main,.about-chapter{padding:clamp(64px,9vw,132px) max(24px,8vw)}
 .about .section-marker{color:var(--olive)}
-.about h2{font-style:italic;margin:0 0 clamp(28px,4vw,56px)}
-.about-grid,.about-chapter{display:grid;grid-template-columns:minmax(0, .85fr) minmax(0,1.15fr);gap:clamp(32px,6vw,96px);align-items:start}
+.about h2{font-style:italic;margin:0 0 var(--body-heading-gap)}
+.about-grid,.about-chapter{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0;align-items:start}
 .about-portrait{background:#A99A86;aspect-ratio:3/4;width:100%}
 .about-copy{font-size:clamp(16px,1.35vw,19px);line-height:1.85;max-width:760px}
 .about-copy p{margin:0 0 1.15em}
 .about-copy p:last-child{margin-bottom:0}
 .about h3{font:italic 400 clamp(27px,3.2vw,46px)/1.15 var(--serif);letter-spacing:-.025em;margin:0}
-.about-copy h3{margin:clamp(32px,4vw,56px) 0 20px}
+.about-copy h3{margin:clamp(32px,4vw,56px) 0 var(--body-heading-gap)}
 .about-chapter{background:var(--soft-ochre)}
 @media(max-width:760px){.about-grid,.about-chapter{grid-template-columns:1fr;gap:28px}.about-portrait{max-width:420px}.about-copy h3{margin-top:32px}}
 
 
 /* Contact: approved simple single-column composition. */
 .contact{background:var(--chalk);color:var(--olive);padding:clamp(64px,9vw,132px) max(24px,8vw)}
-.contact h2{font-style:italic;line-height:1.04;margin:0 0 clamp(28px,4vw,56px)}
+.contact h2{font-style:italic;line-height:1.04;margin:0 0 var(--body-heading-gap)}
 .contact-copy{max-width:620px;font-size:clamp(16px,1.35vw,19px);line-height:1.85}
 .contact-copy p{margin:0 0 1.15em}
 .contact-details{margin-top:clamp(28px,4vw,48px)}
@@ -259,9 +259,28 @@ img.about-portrait{display:block;object-fit:cover;height:auto;align-self:start}
   .site-nav a:not(.is-current):not([aria-current="location"]):not(:focus-visible):hover::before{opacity:0;transform:scale(.88)}
 }
 
-/* Om Roval: mirror the original biography layout on desktop only. */
+/* Shared editorial grid: the second column begins exactly at the mosaic's midpoint.
+   Equal measure in both tracks, with a consistent inner gutter after each column. */
+:root{
+  --page-inset:max(24px,8vw);
+  --column-gutter:clamp(24px,4vw,64px);
+  --body-heading-gap:clamp(16px,1.6vw,28px);
+}
+.reflection,.about-main,.about-chapter,.contact{padding-inline:var(--page-inset)}
 @media(min-width:761px){
-  .about-main .about-grid{grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr)}
+  .reflection-columns,.about-main .about-grid,.about-chapter{
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    column-gap:0;
+  }
+  .reflection-columns > p,.about-main .about-grid > .about-copy,.about-main .about-grid > .about-portrait,.about-chapter > h3,.about-chapter > .about-copy{
+    width:calc(100% - var(--column-gutter));
+    max-width:none;
+  }
   .about-main .about-grid > .about-copy{grid-column:1;grid-row:1}
   .about-main .about-grid > .about-portrait{grid-column:2;grid-row:1}
+  .contact-copy{max-width:calc(50% - var(--column-gutter))}
+}
+@media(max-width:760px){
+  .reflection-columns{grid-template-columns:1fr;gap:18px}
+  .about-chapter{gap:var(--body-heading-gap)}
 }
