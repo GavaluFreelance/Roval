@@ -705,3 +705,45 @@ img.about-portrait{display:block;object-fit:cover;height:auto;align-self:start}
   .about-cv-grid{grid-template-columns:1fr;row-gap:32px}
   .about-cv-column{row-gap:28px}
 }
+
+/* Latest refinement: clear separation before CV, quiet list markers, portrait right in Tilgang. */
+.about-biography{
+  padding-bottom:clamp(24px,3vw,38px);
+  margin-bottom:clamp(26px,3.2vw,42px);
+  border-bottom:1px solid rgba(61,64,45,.34);
+}
+.about-cv-group ul li{
+  position:relative;
+  padding-left:16px;
+}
+.about-cv-group ul li::before{
+  content:"";
+  position:absolute;
+  left:0;
+  top:.78em;
+  width:4px;
+  height:4px;
+  border-radius:50%;
+  background:currentColor;
+  opacity:.72;
+}
+.about-approach-layout{
+  grid-template-columns:minmax(0,1.22fr) minmax(240px,.78fr);
+  column-gap:clamp(36px,6vw,88px);
+}
+.about-approach-layout .about-approach-copy{
+  grid-column:1;
+  grid-row:1;
+}
+.about-approach-profile{
+  grid-column:2;
+  grid-row:1;
+}
+@media(max-width:760px){
+  .about-approach-layout{grid-template-columns:1fr;row-gap:28px}
+  .about-approach-layout .about-approach-copy,
+  .about-approach-profile{grid-column:1;grid-row:auto}
+  .about-approach-profile{grid-row:1}
+  .about-approach-profile .about-portrait{max-width:520px;aspect-ratio:4/3}
+}
+
