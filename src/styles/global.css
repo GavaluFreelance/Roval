@@ -159,7 +159,7 @@ main section[id]{scroll-margin-top:var(--header-height, 85px)}
 .about-copy p{margin:0 0 1.15em}
 .about-copy p:last-child{margin-bottom:0}
 .about h3{font:italic 400 clamp(27px,3.2vw,46px)/1.15 var(--serif);letter-spacing:-.025em;margin:0}
-.about-copy h3{margin:clamp(32px,4vw,56px) 0 var(--body-heading-gap)}
+.about-copy h3{margin:clamp(32px,4vw,56px) 0 clamp(12px,1vw,16px)}
 .about-chapter{background:var(--soft-ochre)}
 @media(max-width:760px){.about-grid,.about-chapter{grid-template-columns:1fr;gap:28px}.about-portrait{max-width:420px}.about-copy h3{margin-top:32px}}
 
