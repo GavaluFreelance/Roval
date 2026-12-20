@@ -1,7 +1,7 @@
 @import url('https://fonts.googleapis.com/css2?family=Manrope:wght@200..800&display=swap');
 @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400&display=swap');
 @import "tailwindcss";
-:root{--chalk:#F8F5EE;--sand:#E5D9C9;--clay:#CB9075;--sage:#858972;--olive:#3D402D;--serif:Georgia,'Times New Roman',serif;--sans:Manrope,system-ui,sans-serif}
+:root{--chalk:#F8F5EE;--sand:#E5D9C9;--clay:#CB9075;--type-clay:#C98363;--type-ochre:#CDA85D;--type-olive:#4F5338;--sage:#858972;--olive:#3D402D;--serif:Georgia,'Times New Roman',serif;--sans:Manrope,system-ui,sans-serif}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
 body{margin:0;background:var(--chalk);color:var(--olive);font-family:var(--sans);font-weight:300;letter-spacing:.045em}
@@ -137,7 +137,7 @@ main section[id]{scroll-margin-top:var(--header-height, 85px)}
 
 /* Warmer contrast on olive and closer section marker. */
 .services-combined .reflection,.reflection h2,.reflection-columns p,.reflection-columns p:last-child,.reflection-link,.section-marker,.service-3{color:var(--sand)}
-.services-combined .reflection h2 em{color:#C5A365}
+.services-combined .reflection h2 em{color:var(--type-clay)}
 .reflection-link:hover span,.reflection-link:focus-visible span{background:var(--sand);color:var(--olive)}
 .section-marker{margin-bottom:clamp(10px,1.25vw,18px)}
 
@@ -292,7 +292,7 @@ img.about-portrait{display:block;object-fit:cover;height:auto;align-self:start}
   --about-ochre:#D6B77D;
   --about-ochre-deep:#C5A365;
   --about-sand:#E5D9C9;
-  --about-heading-accent:#A65F48;
+  --about-heading-accent:var(--type-ochre);
 }
 .about-redesign{
   background:var(--about-sand);
@@ -771,3 +771,6 @@ img.about-portrait{display:block;object-fit:cover;height:auto;align-self:start}
   .about-approach-profile .about-portrait{max-width:520px;aspect-ratio:4/3}
 }
 
+
+/* Optical typography corrections on the sand introduction only. */
+.about-redesign .about-intro,.about-redesign .about-intro .section-marker,.about-redesign .about-headline,.about-redesign .about-intro-columns,.about-redesign .about-scroll-link{color:var(--type-olive)}
