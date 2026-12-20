@@ -598,3 +598,35 @@ img.about-portrait{display:block;object-fit:cover;height:auto;align-self:start}
   .about-cv-photo-cell{grid-row:1}
   .about-redesign .about-portrait{max-width:520px;aspect-ratio:4/3}
 }
+
+
+/* Portrait belongs to Tilgang; CV remains a clean, image-free editorial grid. */
+.about-approach-layout{
+  display:grid;
+  grid-template-columns:minmax(0,1.35fr) minmax(240px,.65fr);
+  column-gap:clamp(32px,6vw,88px);
+  align-items:start;
+}
+.about-approach-layout .about-approach-copy{max-width:760px}
+.about-approach-profile{min-width:0}
+.about-approach-profile .about-portrait{
+  display:block;
+  width:100%;
+  max-height:430px;
+  aspect-ratio:4/5;
+  object-fit:cover;
+  object-position:center 35%;
+}
+.about-approach-profile .about-profile-name{
+  margin:12px 0 0;
+  font:400 11px/1.5 var(--sans);
+  letter-spacing:.12em;
+  text-transform:uppercase;
+}
+.about-cv-rowgroup{
+  min-height:0;
+}
+@media(max-width:760px){
+  .about-approach-layout{grid-template-columns:1fr;row-gap:28px}
+  .about-approach-profile .about-portrait{max-width:520px;aspect-ratio:4/3}
+}
