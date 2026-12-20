@@ -137,6 +137,7 @@ main section[id]{scroll-margin-top:var(--header-height, 85px)}
 
 /* Warmer contrast on olive and closer section marker. */
 .services-combined .reflection,.reflection h2,.reflection-columns p,.reflection-columns p:last-child,.reflection-link,.section-marker,.service-3{color:var(--sand)}
+.services-combined .reflection h2 em{color:var(--soft-ochre)}
 .reflection-link:hover span,.reflection-link:focus-visible span{background:var(--sand);color:var(--olive)}
 .section-marker{margin-bottom:clamp(10px,1.25vw,18px)}
 
@@ -333,6 +334,29 @@ img.about-portrait{display:block;object-fit:cover;height:auto;align-self:start}
 }
 .about-intro-columns p{margin:0 0 1.1em}
 .about-intro-columns p:last-child{margin-bottom:0}
+.about-scroll-link{
+  display:inline-flex;
+  align-items:center;
+  gap:14px;
+  margin-top:clamp(28px,4vw,48px);
+  color:var(--olive);
+  font-size:14px;
+  text-decoration:none;
+}
+.about-scroll-link span{
+  display:grid;
+  place-items:center;
+  width:44px;
+  height:44px;
+  border:1px solid var(--olive);
+  border-radius:50%;
+  font-size:22px;
+  transition:background .35s,color .35s;
+}
+.about-scroll-link:hover span,.about-scroll-link:focus-visible span{
+  background:var(--olive);
+  color:var(--about-sand);
+}
 .about-accordion{
   display:grid;
   grid-template-columns:repeat(2,minmax(0,1fr));
