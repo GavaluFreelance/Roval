@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 const symbol = import.meta.env.BASE_URL.replace(/\/$/, '') + '/images/brand/RovalLogo.png';
+const portrait = import.meta.env.BASE_URL.replace(/\/$/, '') + '/images/brand/Pb2.jpg';
 ---
 <BaseLayout title="Roval — designprototype">
   <header class="site-header">
@@ -82,40 +83,110 @@ const symbol = import.meta.env.BASE_URL.replace(/\/$/, '') + '/images/brand/Rova
         <span class="events-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18 18 6M8 6h10v10"/></svg></span>
       </a>
     </section>
-    <section id="om-roval" class="about" aria-labelledby="about-heading">
-      <div class="about-main">
-        <p class="section-marker">Om Roval</p>
-        <h2 id="about-heading">Robie Valenzuela</h2>
-        <div class="about-grid">
-          <img class="about-portrait" src={`${import.meta.env.BASE_URL.replace(/\/$/, '')}/images/brand/Pb2.jpg`} alt="Robie Valenzuela" loading="lazy" />
-          <div class="about-copy">
-            <p>Bag Roval står Robie Valenzuela, massageterapeut, underviser og stifter af Skolen for Kropsbehandling.</p>
-            <p>Som leder af skolen har han arbejdet målrettet med at udvikle massagefaget gennem uddannelse og undervisning. Han har løbende moderniseret skolens uddannelser ved at integrere teknikker fra forskellige behandlingstraditioner med en dybdegående anatomisk, fysiologisk og helhedsorienteret forståelse af kroppen.</p>
-            <p>I sit virke som underviser har han arbejdet med mennesker med vidt forskellige erfaringer og forudsætninger, fra kommende massører til erfarne behandlere, og har blandt andet uddannet blinde til massører. En gennemgående ambition har været at forene faglig grundighed med en forståelse for det ansvar, der ligger i arbejdet med mennesker.</p>
-            <p>Hans faglige engagement kommer også til udtryk på internationalt niveau gennem sit virke som dommer ved verdensmesterskaberne i massage.</p>
-            <h3>Faglig formidling</h3>
-            <p>Robies faglige virke udspringer af en nysgerrighed efter at forstå samspillet mellem kroppens fysiske, mentale og følelsesmæssige dimensioner.</p>
-            <p>Som underviser har han en særlig evne til at gøre komplekse sammenhænge forståelige og tilgængelige. Med plads til refleksion, humor og praksis tager han udgangspunkt i menneskers egne erfaringer og perspektiver, så de kan udvikle deres egen forståelse.</p>
+    <section id="om-roval" class="about about-redesign" aria-labelledby="about-heading">
+      <div class="about-intro">
+        <p class="section-marker">OM</p>
+        <h2 id="about-heading" class="about-headline"><span>Et nyt</span> <em>kapitel</em></h2>
+        <div class="about-intro-columns">
+          <p>Bag Roval står Robie Valenzuela, massageterapeut, underviser og stifter af Skolen for Kropsbehandling. Med Roval samler Robie sin mangeårige erfaring inden for kropsbehandling og undervisning med sin interesse for menneskelig forståelse og personlig udvikling.</p>
+          <div>
+            <p>I en tid præget af højt tempo, mange indtryk og stadig nye krav til det enkelte menneske får kropsbevidsthed, nærvær og menneskelig forbindelse en særlig betydning.</p>
+            <p>Ambitionen med Roval er at gøre forståelsen af samspillet mellem krop og sind til en tilgængelig og værdifuld ressource, der kan styrke vores indsigt i os selv, vores relationer og den måde, vi møder verden på.</p>
           </div>
         </div>
       </div>
-      <div class="competence-band" aria-label="Faglige kompetencer">
-        <div class="competence-track">
-          {[0, 1].map(copy => (
-            <ul class="competence-sequence" aria-hidden={copy === 1 ? 'true' : undefined}>
-              {['Anatomi og fysiologi', 'Massageterapi', 'Kropsbevidsthed', 'Vidensformidling', 'Massøruddannelse for blinde'].map(item => <li>{item}<span aria-hidden="true">•</span></li>)}
-            </ul>
-          ))}
-        </div>
-        <button class="competence-pause" type="button" aria-label="Sæt kompetencebånd på pause" aria-pressed="false">Ⅱ</button>
-      </div>
-      <div class="about-chapter">
-        <h3>Et nyt kapitel</h3>
-        <div class="about-copy">
-          <p>Med Roval samler Robie sin mangeårige erfaring inden for kropsbehandling og undervisning med sin interesse for menneskelig forståelse og personlig udvikling.</p>
-          <p>I en tid præget af højt tempo, mange indtryk og stadig nye krav til det enkelte menneske får kropsbevidsthed, nærvær og menneskelig forbindelse en særlig betydning.</p>
-          <p>Gennem foredrag, workshops og faglig sparring er ambitionen med Roval at gøre forståelsen af samspillet mellem krop og sind til en tilgængelig og værdifuld ressource, der kan styrke vores forståelse af os selv, vores relationer og den måde, vi møder verden på.</p>
-        </div>
+
+      <div class="about-accordion" data-open="-1" role="group" aria-label="Læs mere om Robies tilgang og faglige baggrund">
+        <article class="about-panel" data-panel="0">
+          <div class="about-panel-head">
+            <h3>Tilgang</h3>
+            <button class="about-toggle" type="button" aria-expanded="false" aria-controls="about-approach">
+              <span class="about-toggle-symbol" aria-hidden="true">+</span>
+              <span class="sr-only">Åbn Tilgang</span>
+            </button>
+          </div>
+          <div class="about-panel-content" id="about-approach" inert>
+            <div class="about-panel-inner">
+              <div class="about-approach-copy">
+                <p>Robies faglige virke udspringer af en nysgerrighed efter at forstå samspillet mellem kroppens fysiske, mentale og følelsesmæssige dimensioner.</p>
+                <p>Som underviser har han en særlig evne til at gøre komplekse sammenhænge forståelige og tilgængelige. Med plads til refleksion, humor og praksis tager han udgangspunkt i menneskers egne erfaringer og perspektiver, så de kan udvikle deres egen forståelse.</p>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="about-panel" data-panel="1">
+          <div class="about-panel-head">
+            <h3>Faglig baggrund</h3>
+            <button class="about-toggle" type="button" aria-expanded="false" aria-controls="about-background">
+              <span class="about-toggle-symbol" aria-hidden="true">+</span>
+              <span class="sr-only">Åbn Faglig baggrund</span>
+            </button>
+          </div>
+          <div class="about-panel-content" id="about-background" inert>
+            <div class="about-panel-inner">
+              <div class="about-biography">
+                <p>Som stifter og leder af skolen har han gennem en årrække arbejdet med at udvikle massagefaget gennem uddannelse og undervisning. Han har integreret teknikker fra forskellige behandlingstraditioner med en grundig anatomisk, fysiologisk og helhedsorienteret forståelse af kroppen.</p>
+                <p>I sit virke som underviser har han arbejdet med mennesker med vidt forskellige erfaringer og forudsætninger – fra kommende massører til erfarne behandlere. Han har blandt andet uddannet blinde til massører og har gennem sit arbejde bidraget til at gøre massagefaget tilgængeligt for flere.</p>
+                <p>Hans faglige engagement kommer også til udtryk på internationalt niveau gennem sit virke som dommer ved verdensmesterskaberne i massage.</p>
+                <p>En gennemgående ambition har været at forene faglig grundighed med en forståelse for det ansvar, der ligger i arbejdet med mennesker.</p>
+              </div>
+
+              <div class="about-cv-grid">
+                <div class="about-cv-column">
+                  <div class="about-cv-group">
+                    <h4>Faglig erfaring</h4>
+                    <div class="about-cv-row">
+                      <span class="about-cv-year">Årstal</span>
+                      <div><strong>Stifter og leder</strong><span>Skolen for Kropsbehandling</span></div>
+                    </div>
+                    <div class="about-cv-row">
+                      <span class="about-cv-year">Årstal</span>
+                      <div><strong>Internationalt dommerarbejde</strong><span>Verdensmesterskaberne i massage</span></div>
+                    </div>
+                    <div class="about-cv-row">
+                      <span class="about-cv-year">Årstal</span>
+                      <div><strong>Undervisning og uddannelse</strong><span>Udvikling af massagefaget</span></div>
+                    </div>
+                  </div>
+
+                  <div class="about-cv-group">
+                    <h4>Undervisning</h4>
+                    <ul>
+                      <li>Uddannelse af kommende massører</li>
+                      <li>Uddannelse af blinde til massører</li>
+                      <li>Undervisning af erfarne behandlere</li>
+                    </ul>
+                  </div>
+                </div>
+
+                <div class="about-cv-column">
+                  <div class="about-profile">
+                    <img class="about-portrait" src={portrait} alt="Portræt af Robie Valenzuela" loading="lazy" />
+                    <p class="about-profile-name">Robie Valenzuela</p>
+                  </div>
+
+                  <div class="about-cv-group">
+                    <h4>Faglige kompetencer</h4>
+                    <ul>
+                      <li>Anatomi og fysiologi</li>
+                      <li>Massageterapi</li>
+                      <li>Undervisning og formidling</li>
+                      <li>Behandlingsteknikker</li>
+                      <li>Helhedsorienteret kropsforståelse</li>
+                    </ul>
+                  </div>
+
+                  <div class="about-cv-group">
+                    <h4>Uddannelse &amp; kurser</h4>
+                    <p>Udfyldes med Robies uddannelser, kurser og relevante certificeringer.</p>
+                  </div>
+                </div>
+              </div>
+              <p class="about-cv-note">Årstal og øvrige CV-oplysninger udfyldes og kvalitetssikres sammen med Robie.</p>
+            </div>
+          </div>
+        </article>
       </div>
     </section>
     <section id="kontakt" class="contact" aria-labelledby="contact-heading">
@@ -215,6 +286,37 @@ const symbol = import.meta.env.BASE_URL.replace(/\/$/, '') + '/images/brand/Rova
           active = -1;
           sync();
           buttons[previous].focus();
+        }
+      });
+    }
+
+    const aboutAccordion = document.querySelector<HTMLElement>('.about-accordion');
+    if (aboutAccordion) {
+      const aboutPanels = Array.from(aboutAccordion.querySelectorAll<HTMLElement>('.about-panel'));
+      const aboutButtons = aboutPanels.map(panel => panel.querySelector<HTMLButtonElement>('.about-toggle')!);
+      let aboutActive = -1;
+      const syncAboutAccordion = () => {
+        aboutAccordion.dataset.open = String(aboutActive);
+        aboutPanels.forEach((panel, index) => {
+          const open = index === aboutActive;
+          panel.classList.toggle('is-open', open);
+          aboutButtons[index].setAttribute('aria-expanded', String(open));
+          aboutButtons[index].querySelector<HTMLElement>('.about-toggle-symbol')!.textContent = open ? '−' : '+';
+          aboutButtons[index].querySelector<HTMLElement>('.sr-only')!.textContent =
+            (open ? 'Luk ' : 'Åbn ') + (index === 0 ? 'Tilgang' : 'Faglig baggrund');
+          panel.querySelector<HTMLElement>('.about-panel-content')!.inert = !open;
+        });
+      };
+      aboutButtons.forEach((button, index) => button.addEventListener('click', () => {
+        aboutActive = aboutActive === index ? -1 : index;
+        syncAboutAccordion();
+      }));
+      aboutAccordion.addEventListener('keydown', event => {
+        if (event.key === 'Escape' && aboutActive !== -1) {
+          const previous = aboutActive;
+          aboutActive = -1;
+          syncAboutAccordion();
+          aboutButtons[previous].focus();
         }
       });
     }
