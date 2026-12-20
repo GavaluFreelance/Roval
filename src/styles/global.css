@@ -520,3 +520,81 @@ img.about-portrait{display:block;object-fit:cover;height:auto;align-self:start}
 @media(prefers-reduced-motion:reduce){
   .about-accordion,.about-panel,.about-panel-content,.about-toggle{transition:none}
 }
+
+
+/* CV refinement: paired rows with shared full-width rules and a generous portrait. */
+.about-cv-grid{
+  display:grid;
+  grid-template-columns:minmax(0,1fr);
+  column-gap:0;
+  row-gap:0;
+}
+.about-cv-rowgroup{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  column-gap:clamp(28px,4vw,64px);
+  align-items:start;
+  padding:clamp(26px,3.2vw,44px) 0;
+  border-bottom:1px solid #A48F64;
+}
+.about-cv-rowgroup:first-child{padding-top:0}
+.about-cv-rowgroup:last-child{border-bottom:0}
+.about-cv-cell{min-width:0}
+.about-cv-cell h4{
+  margin:0 0 22px;
+  color:var(--olive);
+  font:600 clamp(13px,1.15vw,16px)/1.35 var(--sans);
+  letter-spacing:.025em;
+  text-transform:uppercase;
+}
+.about-cv-cell .about-cv-row{
+  min-height:0;
+  padding:12px 0;
+  border-top:0;
+  grid-template-columns:minmax(76px,.55fr) minmax(0,1fr);
+}
+.about-cv-cell .about-cv-row:first-of-type{padding-top:0}
+.about-cv-cell .about-cv-row>div{
+  font-family:var(--sans);
+  font-size:clamp(14px,1.12vw,17px);
+  line-height:1.65;
+}
+.about-cv-cell .about-cv-row strong{font-weight:500}
+.about-cv-cell .about-cv-row>div span{font-weight:300}
+.about-cv-cell ul{
+  list-style:none;
+  padding:0;
+  margin:0;
+  display:grid;
+  row-gap:10px;
+  font:300 clamp(14px,1.12vw,17px)/1.65 var(--sans);
+}
+.about-cv-cell p{
+  margin:0;
+  font:300 clamp(14px,1.12vw,17px)/1.65 var(--sans);
+}
+.about-cv-photo-cell{align-self:start}
+.about-profile{margin:0}
+.about-redesign .about-portrait{
+  width:100%;
+  max-height:360px;
+  aspect-ratio:5/3;
+  object-fit:cover;
+  object-position:center 35%;
+}
+.about-profile-name{
+  margin:12px 0 0;
+  font:400 11px/1.5 var(--sans);
+  letter-spacing:.12em;
+  text-transform:uppercase;
+}
+.about-cv-note{
+  border-top:0;
+  padding-top:clamp(14px,2vw,22px);
+  margin-top:0;
+}
+@media(max-width:760px){
+  .about-cv-rowgroup{grid-template-columns:1fr;row-gap:28px}
+  .about-cv-photo-cell{grid-row:1}
+  .about-redesign .about-portrait{max-width:520px;aspect-ratio:4/3}
+}
